@@ -1,23 +1,16 @@
-
 import { useState } from "react";
-import { leads as initialLeads } from "../data/leads";
 import type { Lead, LeadStatus } from "../types";
+
 interface LeadsPageProps {
   leads: Lead[];
   setLeads: React.Dispatch<React.SetStateAction<Lead[]>>;
 }
 
-function LeadsPage() {
-  const [leadList, setLeadList] = useState<Lead[]>(
-    initialLeads
-  );
-
+function LeadsPage({ leads, setLeads }: LeadsPageProps) {
   const [search, setSearch] = useState("");
-
   const [statusFilter, setStatusFilter] = useState("All");
 
-  // Search and filter leads
-  const filteredLeads = leadList.filter((lead) => {
+  const filteredLeads = leads.filter((lead) => {
     const matchesSearch =
       lead.name.toLowerCase().includes(search.toLowerCase()) ||
       lead.company.toLowerCase().includes(search.toLowerCase());
@@ -28,17 +21,14 @@ function LeadsPage() {
     return matchesSearch && matchesStatus;
   });
 
-  // Update lead status
   function updateStatus(id: number, newStatus: LeadStatus) {
-    const updatedLeads = leadList.map((lead) => {
-      if (lead.id === id) {
-        return { ...lead, status: newStatus };
-      }
-
-      return lead;
-    });
-
-    setLeadList(updatedLeads);
+    setLeads((previousLeads) =>
+      previousLeads.map((lead) =>
+        lead.id === id
+          ? { ...lead, status: newStatus }
+          : lead
+      )
+    );
   }
 
   return (
@@ -97,9 +87,7 @@ function LeadsPage() {
                 </td>
 
                 <td>{lead.company}</td>
-
                 <td>{lead.phone}</td>
-
                 <td>{lead.assignedTo}</td>
 
                 <td>
