@@ -1,3 +1,4 @@
+import { NavLink } from "react-router-dom";
 function Sidebar() {
   return (
     <aside className="sidebar">
@@ -9,29 +10,29 @@ function Sidebar() {
       <p className="menu-heading">MAIN MENU</p>
 
       <nav>
-        <a className="menu-item active" href="#">
+        <NavLink to="/dashboard" className="menu-item">
           Dashboard
-        </a>
+        </NavLink>
 
-        <a className="menu-item" href="#">
+        <NavLink to="/leads" className="menu-item">
           Leads
-        </a>
+        </NavLink>
 
-        <a className="menu-item" href="#">
+         <NavLink to="/customers" className="menu-item">
           Customers
-        </a>
+        </NavLink>
 
-        <a className="menu-item" href="#">
+         <NavLink to="/opportunities" className="menu-item">
           Opportunities
-        </a>
+        </NavLink>
 
-        <a className="menu-item" href="#">
+        <NavLink to="/activities" className="menu-item">
           Activities
-        </a>
+        </NavLink>
 
-        <a className="menu-item" href="#">
-          Reports
-        </a>
+         <NavLink to="/reports" className="menu-item">
+         Reports
+        </NavLink>
       </nav>
 
       <div className="sidebar-bottom">

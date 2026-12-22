@@ -1,8 +1,19 @@
+import { useLocation } from "react-router-dom";
 function Header() {
+  const location = useLocation();
+  const pageNames: Record<string, string> = {
+    "/dashboard": "Dashboard",
+    "/leads": "Leads Management",
+    "/customers": "Customers",
+    "/opportunities": "Opportunities",
+    "/activities": "Activities",
+    "/reports": "Reports"
+  };
+  const currentPage =pageNames[location.pathname]||"Pocket People CRM";
   return (
     <header className="header">
       <div>
-        <h2>Dashboard</h2>
+        <h2>{currentPage}</h2>
         <p>Welcome back! Here's your CRM overview.</p>
       </div>
 
