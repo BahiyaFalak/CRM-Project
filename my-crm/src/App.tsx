@@ -6,7 +6,7 @@ import DashboardPage from "./pages/DashboardPage";
 import LeadsPage from "./pages/LeadsPage";
 import OpportunitiesPage from "./pages/OpportunitiesPage";
 import ActivitiesPage from "./pages/ActivitiesPage";
-// import CustomersPage from "./pages/CustomersPage";
+import CustomersPage from "./pages/CustomersPage";
 import ReportsPage from "./pages/ReportsPage";
 import { useState } from "react";
 import { leads as initialLeads } from "./data/leads";
@@ -45,10 +45,10 @@ function App() {
             }
           />
 
-          {/* <Route
+           <Route
             path="/customers"
             element={<CustomersPage />}
-          /> */}
+          /> 
 
           <Route
             path="/opportunities"

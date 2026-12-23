@@ -15,3 +15,14 @@ export interface Lead {
   status: LeadStatus;
   assignedTo: string;
 }
+export type CustomerType = "Individual" | "Business";
+
+export interface Customer {
+  id: number;
+  name: string;
+  email: string;
+  phone: string;
+  company: string;
+  type: CustomerType;
+  location: string;
+}
